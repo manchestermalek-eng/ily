@@ -1,0 +1,6 @@
+{
+  "name": "Hanami — Personal Web Launcher",
+  "description": "A bespoke, high-contrast editorial personal web dashboard and bookmark launcher.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
