@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
@@ -9,10 +10,16 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: #1e1b1d;
-    background-color: #ffffff;
+    color: #2c2528;
+    background-color: #fffdfd;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  html.dark {
+    color: #f5eff2;
+    background-color: #12101a;
   }
 
   button,
@@ -22,6 +29,10 @@
   select {
     transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
+}
+
+.theme-surface {
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, box-shadow 300ms ease;
 }
 
 @keyframes sakura-fall-sway-a {
@@ -78,6 +89,26 @@
   will-change: transform, opacity;
 }
 
+html.dark .sakura-petal-a,
+html.dark .sakura-petal-b {
+  filter: drop-shadow(0 0 6px rgba(244, 154, 194, 0.42));
+}
+
+@keyframes soundwave-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.soundwave-bar {
+  transform-origin: bottom;
+  animation: soundwave-pulse 1.05s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -87,5 +118,10 @@
   .sakura-petal-b {
     animation: none;
     opacity: 0.25;
+  }
+
+  .soundwave-bar {
+    animation: none;
+    transform: scaleY(0.65);
   }
 }

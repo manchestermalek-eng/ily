@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Camera, Moon, Pencil } from 'lucide-react';
 import { UserProfile } from '../types/launcher';
+import { createDefaultBadges } from '../utils/badgeLogic';
+import { BadgePill } from './BadgePill';
 
 interface ProfileBannerProps {
   profile: UserProfile;
@@ -22,6 +24,10 @@ export const ProfileBanner: React.FC<ProfileBannerProps> = ({
     setAvatarFailed(false);
   }, [profile.avatarUrl]);
 
+  useEffect(() => {
+    setBannerFailed(false);
+  }, [profile.bannerUrl]);
+
   const initials =
     profile.displayName
       .trim()
@@ -30,20 +36,38 @@ export const ProfileBanner: React.FC<ProfileBannerProps> = ({
       .map((part) => part[0]?.toUpperCase() ?? '')
       .join('') || 'B';
 
+  const allBadges =
+    profile.badges && profile.badges.length > 0
+      ? profile.badges
+      : createDefaultBadges();
+  const visibleBadges = allBadges.filter((badge) => badge.enabled);
+
+  const hasCustomBanner = Boolean(profile.bannerUrl?.trim()) && !bannerFailed;
+  const activeBannerSrc = hasCustomBanner
+    ? profile.bannerUrl!.trim()
+    : SAKURA_BRANCH_SRC;
+
   return (
-    <div id="profile" className="relative z-10 scroll-mt-20 pt-6 pb-6 border-b border-[#E6DADC]">
+    <div
+      id="profile"
+      className="relative z-10 scroll-mt-20 pt-6 pb-6 border-b border-[#E6DADC] dark:border-[rgba(244,154,194,0.2)] transition-colors duration-300"
+    >
       {/* Compact Social-Inspired Profile Card */}
-      <div className="max-w-lg rounded-2xl overflow-hidden border border-[#E6DADC] bg-[#FFFFFF]/88 backdrop-blur-md shadow-[0_10px_28px_-14px_rgba(38,33,36,0.12)]">
-        {/* Overhead Cherry Blossom Banner */}
-        <div className="relative h-24 sm:h-28 w-full overflow-hidden bg-gradient-to-b from-[#EAE1E3] via-[#F2EAEC] to-[#F7ECEE]">
-          {!bannerFailed ? (
+      <div className="theme-surface max-w-lg rounded-2xl overflow-hidden border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] bg-[#FFFDFD]/88 dark:bg-[rgba(30,25,42,0.65)] backdrop-blur-md shadow-[0_10px_28px_-14px_rgba(44,37,40,0.12)] dark:shadow-[0_14px_34px_-14px_rgba(0,0,0,0.5)]">
+        {/* Overhead Cherry Blossom or Custom Banner */}
+        <div className="group/banner relative h-24 sm:h-28 w-full overflow-hidden bg-gradient-to-b from-[#F5E8ED] via-[#FAEFF3] to-[#FFF0F5] dark:from-[#211A2E] dark:via-[#1C1628] dark:to-[#191423] transition-colors duration-300">
+          {hasCustomBanner || !bannerFailed ? (
             <img
-              src={SAKURA_BRANCH_SRC}
+              src={activeBannerSrc}
               alt=""
               aria-hidden="true"
               referrerPolicy="no-referrer"
               onError={() => setBannerFailed(true)}
-              className="w-full h-full object-cover object-top opacity-90 mix-blend-multiply"
+              className={
+                hasCustomBanner
+                  ? 'w-full h-full object-cover object-center transition-all duration-300'
+                  : 'w-full h-full object-cover object-top opacity-90 mix-blend-multiply dark:opacity-65 dark:invert dark:hue-rotate-180 dark:mix-blend-screen transition-all duration-300'
+              }
             />
           ) : (
             <svg
@@ -58,27 +82,37 @@ export const ProfileBanner: React.FC<ProfileBannerProps> = ({
                 strokeWidth="2.5"
                 strokeLinecap="round"
               />
-              <circle cx="430" cy="72" r="10" fill="#D8B4B8" />
-              <circle cx="310" cy="64" r="9" fill="#EFE4E6" />
-              <circle cx="190" cy="62" r="8" fill="#D8B4B8" />
+              <circle cx="430" cy="72" r="10" fill="#F49AC2" />
+              <circle cx="310" cy="64" r="9" fill="#FFF0F5" />
+              <circle cx="190" cy="62" r="8" fill="#F49AC2" />
             </svg>
           )}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#FFFFFF]/65 to-transparent"
+            className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#FFFDFD]/65 dark:from-[#1E192A]/75 to-transparent pointer-events-none"
           />
+
+          <button
+            type="button"
+            onClick={onEditProfile}
+            aria-label="Customize profile banner"
+            title="Customize banner"
+            className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full inline-flex items-center justify-center bg-[#FFFDFD]/80 dark:bg-[#191524]/80 text-[#5C4E52] dark:text-[#D9CFE2] hover:text-[#2C2528] dark:hover:text-[#F5EFF2] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.28)] opacity-0 group-hover/banner:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
+          >
+            <Camera className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
         </div>
 
-        {/* Profile Identity Row overlapping the bottom edge of the sakura canopy */}
+        {/* Profile Identity Row overlapping the bottom edge of the banner */}
         <div className="px-5 pb-4">
           <div className="flex items-end justify-between gap-4">
-            {/* Circular PFP Slot with crisp white ring + optional corner status emblem */}
+            {/* Circular PFP Slot with crisp ring + optional corner status emblem */}
             <div className="relative -mt-9 sm:-mt-10 shrink-0">
               <button
                 type="button"
                 onClick={onEditProfile}
                 aria-label="Edit profile photo and details"
-                className="group relative w-[72px] h-[72px] sm:w-20 sm:h-20 rounded-full ring-4 ring-[#FFFFFF] bg-[#EFE4E6] border border-[#E6DADC] overflow-hidden cursor-pointer shadow-[0_6px_16px_-6px_rgba(38,33,36,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#262124]"
+                className="group relative w-[72px] h-[72px] sm:w-20 sm:h-20 rounded-full ring-4 ring-[#FFFDFD] dark:ring-[#1E192A] bg-[#FFF0F5] dark:bg-[#272038] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.3)] overflow-hidden cursor-pointer shadow-[0_6px_16px_-6px_rgba(44,37,40,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C2528] dark:focus-visible:ring-[#F49AC2]"
               >
                 {profile.avatarUrl && !avatarFailed ? (
                   <img
@@ -89,12 +123,12 @@ export const ProfileBanner: React.FC<ProfileBannerProps> = ({
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#EFE4E6] to-[#E6DADC] text-[#262124] font-serif text-xl sm:text-2xl font-medium">
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#FFF0F5] to-[#F7DCE6] dark:from-[#2B233D] dark:to-[#1E192A] text-[#2C2528] dark:text-[#F5EFF2] font-serif text-xl sm:text-2xl font-medium">
                     {initials}
                   </div>
                 )}
 
-                <span className="absolute inset-0 bg-[#262124]/45 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 flex items-center justify-center text-[#FFFFFF]">
+                <span className="absolute inset-0 bg-[#2C2528]/45 dark:bg-[#12101A]/55 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 flex items-center justify-center text-[#FFFFFF]">
                   <Camera className="w-4 h-4" aria-hidden="true" />
                 </span>
               </button>
@@ -103,9 +137,9 @@ export const ProfileBanner: React.FC<ProfileBannerProps> = ({
                 <span
                   title={profile.statusText}
                   aria-hidden="true"
-                  className="absolute bottom-0.5 right-0.5 w-5 h-5 rounded-full bg-[#FFFFFF] border border-[#E6DADC] shadow-sm flex items-center justify-center text-[#B88990]"
+                  className="absolute bottom-0.5 right-0.5 w-5 h-5 rounded-full bg-[#FFFDFD] dark:bg-[#1E192A] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.35)] shadow-sm flex items-center justify-center text-[#D87EA6] dark:text-[#F49AC2]"
                 >
-                  <Moon className="w-3 h-3 fill-[#D8B4B8] text-[#B88990]" />
+                  <Moon className="w-3 h-3 fill-[#F49AC2] text-[#D87EA6] dark:text-[#F49AC2]" />
                 </span>
               )}
             </div>
@@ -116,43 +150,54 @@ export const ProfileBanner: React.FC<ProfileBannerProps> = ({
               onClick={onEditProfile}
               aria-label="Edit profile"
               title="Edit profile"
-              className="w-9 h-9 rounded-full inline-flex items-center justify-center text-[#5C4E52] hover:text-[#1E1B1D] bg-[#FFFFFF] hover:bg-[#F5F3F4] border border-[#E6DADC] hover:border-[#D8B4B8] transition-colors duration-200 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#262124]"
+              className="w-9 h-9 rounded-full inline-flex items-center justify-center text-[#5C4E52] dark:text-[#D9CFE2] hover:text-[#2C2528] dark:hover:text-[#F5EFF2] bg-[#FFFDFD] dark:bg-[#231D32] hover:bg-[#FFF0F5] dark:hover:bg-[#2E2640] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] hover:border-[#F49AC2] transition-colors duration-200 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C2528] dark:focus-visible:ring-[#F49AC2]"
             >
               <Pencil className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Display name, handle, optional status text, and shortcut count */}
+          {/* Display name, handle, optional status text, shortcut count, bio, and active badges */}
           <div className="mt-3">
             <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-              <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#1E1B1D] tracking-tight">
+              <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#2C2528] dark:text-[#F5EFF2] tracking-tight">
                 {profile.displayName}
               </h2>
-              <span className="text-xs sm:text-sm text-[#8C7F82] font-normal">
+              <span className="text-xs sm:text-sm text-[#8C7F82] dark:text-[#B5A9C4] font-normal">
                 {profile.handle}
               </span>
               {profile.statusEnabled && profile.statusText && (
                 <>
-                  <span aria-hidden="true" className="text-[#D8B4B8]">
+                  <span aria-hidden="true" className="text-[#F49AC2]">
                     ·
                   </span>
-                  <span className="text-xs text-[#6E6266]">
+                  <span className="text-xs text-[#6E6266] dark:text-[#D9CFE2]">
                     {profile.statusText}
                   </span>
                 </>
               )}
-              <span aria-hidden="true" className="text-[#D8B4B8]">
+              <span aria-hidden="true" className="text-[#F49AC2]">
                 ·
               </span>
-              <span className="text-xs tabular-nums font-medium text-[#8C7F82]">
+              <span className="text-xs tabular-nums font-medium text-[#8C7F82] dark:text-[#B5A9C4]">
                 {bookmarkCount} {bookmarkCount === 1 ? 'shortcut' : 'shortcuts'}
               </span>
             </div>
 
             {profile.bio && (
-              <p className="text-xs sm:text-sm text-[#6E6266] mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#6E6266] dark:text-[#C5BAD3] mt-1 leading-relaxed">
                 {profile.bio}
               </p>
+            )}
+
+            {visibleBadges.length > 0 && (
+              <div
+                aria-label="Profile badges"
+                className="mt-2.5 flex flex-wrap items-center gap-1.5"
+              >
+                {visibleBadges.map((badge) => (
+                  <BadgePill key={badge.id} badge={badge} />
+                ))}
+              </div>
             )}
           </div>
         </div>

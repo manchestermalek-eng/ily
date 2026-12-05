@@ -5,6 +5,7 @@ import {
   LauncherState,
   UserProfile,
 } from '../types/launcher';
+import { sanitizeBadgesList } from './badgeLogic';
 
 export interface BookmarkValidationResult {
   valid: boolean;
@@ -229,6 +230,8 @@ function sanitizeProfile(raw: unknown): UserProfile {
         : INITIAL_PROFILE.bio,
     avatarUrl:
       typeof obj.avatarUrl === 'string' ? sanitizeMediaUrl(obj.avatarUrl) : '',
+    bannerUrl:
+      typeof obj.bannerUrl === 'string' ? sanitizeMediaUrl(obj.bannerUrl) : '',
     statusText:
       typeof obj.statusText === 'string' && obj.statusText.trim()
         ? obj.statusText.trim().slice(0, 32)
@@ -237,6 +240,7 @@ function sanitizeProfile(raw: unknown): UserProfile {
       typeof obj.statusEnabled === 'boolean'
         ? obj.statusEnabled
         : INITIAL_PROFILE.statusEnabled,
+    badges: sanitizeBadgesList(obj.badges),
   };
 }
 

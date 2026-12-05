@@ -129,7 +129,7 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#262124]/55"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2C2528]/55 dark:bg-[#0A0810]/70"
       onClick={onClose}
     >
       <div
@@ -137,17 +137,17 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
         aria-modal="true"
         aria-labelledby="website-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-[#FFFFFF] border border-[#E6DADC] shadow-2xl"
+        className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-[#FFFDFD] dark:bg-[#191524] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] shadow-2xl"
       >
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#EFE4E6]">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#EFE4E6] dark:border-[rgba(244,154,194,0.18)]">
           <div>
             <h2
               id="website-modal-title"
-              className="font-serif text-xl font-medium text-[#1E1B1D]"
+              className="font-serif text-xl font-medium text-[#2C2528] dark:text-[#F5EFF2]"
             >
               {editingBookmark ? 'Edit Website' : 'Add Website'}
             </h2>
-            <p className="text-xs text-[#8C7F82] mt-0.5">
+            <p className="text-xs text-[#8C7F82] dark:text-[#B5A9C4] mt-0.5">
               Curate a direct shortcut with an optional picture or animated GIF.
             </p>
           </div>
@@ -155,7 +155,7 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#8C7F82] hover:text-[#1E1B1D] hover:bg-[#F5F3F4] cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#8C7F82] dark:text-[#B5A9C4] hover:text-[#2C2528] dark:hover:text-[#F5EFF2] hover:bg-[#FFF0F5] dark:hover:bg-[#261F36] cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -166,7 +166,7 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
           <div>
             <label
               htmlFor="site-name"
-              className="block text-xs font-semibold text-[#1E1B1D] mb-1.5"
+              className="block text-xs font-semibold text-[#2C2528] dark:text-[#F5EFF2] mb-1.5"
             >
               Website Name
             </label>
@@ -180,10 +180,10 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
               }}
               placeholder="e.g. Linear, Are.na, GitHub"
               autoFocus
-              className="w-full px-3.5 py-2.5 text-sm text-[#1E1B1D] bg-[#FFFFFF] border border-[#E6DADC] focus:border-[#262124] rounded-xl focus:outline-none"
+              className="w-full px-3.5 py-2.5 text-sm text-[#2C2528] dark:text-[#F5EFF2] bg-[#FFFDFD] dark:bg-[#12101A] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] focus:border-[#2C2528] dark:focus:border-[#F49AC2] rounded-xl focus:outline-none"
             />
             {errors.name && (
-              <p role="alert" className="text-xs text-[#9E2A3B] mt-1.5">
+              <p role="alert" className="text-xs text-[#9E2A3B] dark:text-[#F49AC2] mt-1.5">
                 {errors.name}
               </p>
             )}
@@ -193,12 +193,12 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
           <div>
             <label
               htmlFor="site-url"
-              className="block text-xs font-semibold text-[#1E1B1D] mb-1.5"
+              className="block text-xs font-semibold text-[#2C2528] dark:text-[#F5EFF2] mb-1.5"
             >
               URL
             </label>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#F5F3F4] border border-[#EFE4E6] flex items-center justify-center shrink-0 overflow-hidden">
+              <div className="w-10 h-10 rounded-lg bg-[#FFF0F5]/75 dark:bg-[#261F36] border border-[#EFE4E6] dark:border-[rgba(244,154,194,0.22)] flex items-center justify-center shrink-0 overflow-hidden">
                 {customImage.trim() ? (
                   <img
                     src={customImage.trim()}
@@ -221,7 +221,7 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
                     className="w-5 h-5 object-contain"
                   />
                 ) : (
-                  <span className="text-xs font-serif font-semibold text-[#8C7F82]">
+                  <span className="text-xs font-serif font-semibold text-[#8C7F82] dark:text-[#B5A9C4]">
                     {name.trim()[0]?.toUpperCase() || 'W'}
                   </span>
                 )}
@@ -236,11 +236,11 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
                   if (errors.url) setErrors((prev) => ({ ...prev, url: undefined }));
                 }}
                 placeholder="https://example.com or example.com"
-                className="flex-1 px-3.5 py-2.5 text-sm text-[#1E1B1D] bg-[#FFFFFF] border border-[#E6DADC] focus:border-[#262124] rounded-xl focus:outline-none"
+                className="flex-1 px-3.5 py-2.5 text-sm text-[#2C2528] dark:text-[#F5EFF2] bg-[#FFFDFD] dark:bg-[#12101A] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] focus:border-[#2C2528] dark:focus:border-[#F49AC2] rounded-xl focus:outline-none"
               />
             </div>
             {errors.url && (
-              <p role="alert" className="text-xs text-[#9E2A3B] mt-1.5">
+              <p role="alert" className="text-xs text-[#9E2A3B] dark:text-[#F49AC2] mt-1.5">
                 {errors.url}
               </p>
             )}
@@ -251,15 +251,15 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
             <div className="flex items-center justify-between mb-1.5">
               <label
                 htmlFor="site-custom-image"
-                className="block text-xs font-semibold text-[#1E1B1D]"
+                className="block text-xs font-semibold text-[#2C2528] dark:text-[#F5EFF2]"
               >
-                Picture or GIF <span className="font-normal text-[#8C7F82]">(optional)</span>
+                Picture or GIF <span className="font-normal text-[#8C7F82] dark:text-[#B5A9C4]">(optional)</span>
               </label>
               {customImage && (
                 <button
                   type="button"
                   onClick={() => setCustomImage('')}
-                  className="text-xs text-[#8C7F82] hover:text-[#1E1B1D] cursor-pointer"
+                  className="text-xs text-[#8C7F82] dark:text-[#B5A9C4] hover:text-[#2C2528] dark:hover:text-[#F5EFF2] cursor-pointer"
                 >
                   Clear picture
                 </button>
@@ -281,9 +281,9 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
                     ? 'Uploaded picture / GIF active'
                     : 'Paste image or .gif URL'
                 }
-                className="flex-1 px-3.5 py-2 text-sm text-[#1E1B1D] bg-[#FFFFFF] border border-[#E6DADC] focus:border-[#262124] rounded-xl focus:outline-none"
+                className="flex-1 px-3.5 py-2 text-sm text-[#2C2528] dark:text-[#F5EFF2] bg-[#FFFDFD] dark:bg-[#12101A] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] focus:border-[#2C2528] dark:focus:border-[#F49AC2] rounded-xl focus:outline-none"
               />
-              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#1E1B1D] bg-[#F5F3F4] hover:bg-[#EFE4E6] border border-[#E6DADC] rounded-xl cursor-pointer whitespace-nowrap shrink-0">
+              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#2C2528] dark:text-[#F5EFF2] bg-[#FFF0F5] dark:bg-[#261F36] hover:bg-[#F7DCE6] dark:hover:bg-[#312845] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] rounded-xl cursor-pointer whitespace-nowrap shrink-0">
                 <Upload className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Upload</span>
                 <input
@@ -295,7 +295,7 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
               </label>
             </div>
             {errors.customImage && (
-              <p role="alert" className="text-xs text-[#9E2A3B] mt-1.5">
+              <p role="alert" className="text-xs text-[#9E2A3B] dark:text-[#F49AC2] mt-1.5">
                 {errors.customImage}
               </p>
             )}
@@ -305,7 +305,7 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
           <div>
             <label
               htmlFor="site-category"
-              className="block text-xs font-semibold text-[#1E1B1D] mb-1.5"
+              className="block text-xs font-semibold text-[#2C2528] dark:text-[#F5EFF2] mb-1.5"
             >
               Category Tag
             </label>
@@ -319,7 +319,7 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
                   setErrors((prev) => ({ ...prev, category: undefined }));
               }}
               placeholder="e.g. Favorites, Most Visited, Reading"
-              className="w-full px-3.5 py-2.5 text-sm text-[#1E1B1D] bg-[#FFFFFF] border border-[#E6DADC] focus:border-[#262124] rounded-xl focus:outline-none"
+              className="w-full px-3.5 py-2.5 text-sm text-[#2C2528] dark:text-[#F5EFF2] bg-[#FFFDFD] dark:bg-[#12101A] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] focus:border-[#2C2528] dark:focus:border-[#F49AC2] rounded-xl focus:outline-none"
             />
             <div className="flex flex-wrap gap-1.5 mt-2.5">
               {suggestedCategories.map((cat) => (
@@ -332,8 +332,8 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
                   }}
                   className={`px-3 py-1 rounded-full text-xs border transition-colors duration-150 cursor-pointer ${
                     category.trim().toLowerCase() === cat.toLowerCase()
-                      ? 'bg-[#262124] text-[#FFFFFF] border-[#262124]'
-                      : 'bg-[#F5F3F4] text-[#5C4E52] border-[#E6DADC] hover:border-[#D8B4B8]'
+                      ? 'bg-[#2C2528] text-[#FFFDFD] border-[#2C2528] dark:bg-[#F49AC2] dark:text-[#12101A] dark:border-[#F49AC2]'
+                      : 'bg-[#FFF0F5]/75 dark:bg-[#261F36] text-[#5C4E52] dark:text-[#D9CFE2] border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] hover:border-[#F49AC2]'
                   }`}
                 >
                   {cat}
@@ -341,7 +341,7 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
               ))}
             </div>
             {errors.category && (
-              <p role="alert" className="text-xs text-[#9E2A3B] mt-1.5">
+              <p role="alert" className="text-xs text-[#9E2A3B] dark:text-[#F49AC2] mt-1.5">
                 {errors.category}
               </p>
             )}
@@ -352,15 +352,15 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
             <div className="flex items-center justify-between mb-1.5">
               <label
                 htmlFor="site-icon"
-                className="block text-xs font-semibold text-[#1E1B1D]"
+                className="block text-xs font-semibold text-[#2C2528] dark:text-[#F5EFF2]"
               >
-                Custom Icon or Emoji <span className="font-normal text-[#8C7F82]">(optional)</span>
+                Custom Icon or Emoji <span className="font-normal text-[#8C7F82] dark:text-[#B5A9C4]">(optional)</span>
               </label>
               {customIcon && (
                 <button
                   type="button"
                   onClick={() => setCustomIcon('')}
-                  className="text-xs text-[#8C7F82] hover:text-[#1E1B1D] cursor-pointer"
+                  className="text-xs text-[#8C7F82] dark:text-[#B5A9C4] hover:text-[#2C2528] dark:hover:text-[#F5EFF2] cursor-pointer"
                 >
                   Use auto favicon
                 </button>
@@ -373,7 +373,7 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
               value={customIcon}
               onChange={(e) => setCustomIcon(e.target.value)}
               placeholder="Leave blank for automatic site favicon"
-              className="w-full px-3.5 py-2 text-sm text-[#1E1B1D] bg-[#FFFFFF] border border-[#E6DADC] focus:border-[#262124] rounded-xl focus:outline-none"
+              className="w-full px-3.5 py-2 text-sm text-[#2C2528] dark:text-[#F5EFF2] bg-[#FFFDFD] dark:bg-[#12101A] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] focus:border-[#2C2528] dark:focus:border-[#F49AC2] rounded-xl focus:outline-none"
             />
             <div className="flex items-center gap-1.5 mt-2">
               {QUICK_SYMBOLS.map((sym) => (
@@ -382,7 +382,7 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
                   type="button"
                   onClick={() => setCustomIcon(sym)}
                   aria-label={`Use ${sym} icon`}
-                  className="w-8 h-8 rounded-lg border border-[#E6DADC] bg-[#F5F3F4] hover:border-[#D8B4B8] flex items-center justify-center text-sm cursor-pointer"
+                  className="w-8 h-8 rounded-lg border border-[#E6DADC] dark:border-[rgba(244,154,194,0.22)] bg-[#FFF0F5]/75 dark:bg-[#261F36] hover:border-[#F49AC2] flex items-center justify-center text-sm cursor-pointer"
                 >
                   {sym}
                 </button>
@@ -390,17 +390,17 @@ export const WebsiteModal: React.FC<WebsiteModalProps> = ({
             </div>
           </div>
 
-          <div className="pt-2 flex items-center justify-end gap-2.5 border-t border-[#EFE4E6]">
+          <div className="pt-2 flex items-center justify-end gap-2.5 border-t border-[#EFE4E6] dark:border-[rgba(244,154,194,0.18)]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 text-xs font-medium text-[#5C4E52] hover:text-[#1E1B1D] bg-[#FFFFFF] border border-[#E6DADC] rounded-full cursor-pointer"
+              className="px-4 py-2.5 text-xs font-medium text-[#5C4E52] dark:text-[#D9CFE2] hover:text-[#2C2528] dark:hover:text-[#F5EFF2] bg-[#FFFDFD] dark:bg-[#231D32] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] rounded-full cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 text-xs font-semibold text-[#FFFFFF] bg-[#262124] hover:bg-[#362F33] rounded-full cursor-pointer"
+              className="px-5 py-2.5 text-xs font-semibold text-[#FFFDFD] bg-[#2C2528] hover:bg-[#3E3539] dark:bg-[#F49AC2] dark:hover:bg-[#F7B1D0] dark:text-[#12101A] rounded-full cursor-pointer"
             >
               {editingBookmark ? 'Save Changes' : 'Add Shortcut'}
             </button>

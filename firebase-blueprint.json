@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "UserProfileDoc": {
+      "title": "User Profile Document",
+      "description": "Stores an authenticated user's profile card, avatar, custom banner, profile badges, status badge, Day/Night theme, and ambient audio volume.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name shown on the profile banner.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "handle": {
+          "type": "string",
+          "description": "Short handle displayed beside the display name.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short personal bio note.",
+          "maxLength": 140
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Profile picture HTTPS URL or compact data URL.",
+          "maxLength": 120000
+        },
+        "bannerUrl": {
+          "type": "string",
+          "description": "Custom profile banner HTTPS URL, GIF URL, or compact data URL.",
+          "maxLength": 150000
+        },
+        "statusText": {
+          "type": "string",
+          "description": "Short status label.",
+          "maxLength": 32
+        },
+        "statusEnabled": {
+          "type": "boolean",
+          "description": "Whether the corner moon badge and status text are shown."
+        },
+        "badges": {
+          "type": "array",
+          "description": "Ordered list of preset and custom profile badges with visibility toggles."
+        },
+        "theme": {
+          "type": "string",
+          "description": "Selected visual theme mode.",
+          "enum": ["day", "night"]
+        },
+        "ambientVolume": {
+          "type": "number",
+          "description": "Preferred ambient soundscape volume between 0 and 1."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user workspace was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user workspace was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "handle",
+        "bio",
+        "avatarUrl",
+        "bannerUrl",
+        "statusText",
+        "statusEnabled",
+        "badges",
+        "theme",
+        "ambientVolume",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BookmarkDoc": {
+      "title": "Website Shortcut Document",
+      "description": "A saved website shortcut belonging to an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the bookmark owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name for the website shortcut.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "url": {
+          "type": "string",
+          "description": "Normalized HTTP/HTTPS URL of the website.",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "category": {
+          "type": "string",
+          "description": "Category tab label.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "customIcon": {
+          "type": "string",
+          "description": "Optional custom glyph or emoji.",
+          "maxLength": 16
+        },
+        "customImage": {
+          "type": "string",
+          "description": "Optional custom picture or animated GIF URL or compact data URL.",
+          "maxLength": 120000
+        },
+        "clientCreatedAt": {
+          "type": "number",
+          "description": "Epoch millisecond timestamp used for sorting shortcuts."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the bookmark was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the bookmark was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "url",
+        "category",
+        "customIcon",
+        "customImage",
+        "clientCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfileDoc"
+      },
+      "description": "Per-user workspace configuration, profile details, custom banner, profile badges, and theme/audio preferences."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": {
+        "$ref": "#/entities/BookmarkDoc"
+      },
+      "description": "Subcollection of saved website shortcuts owned by the user."
+    }
+  }
+}

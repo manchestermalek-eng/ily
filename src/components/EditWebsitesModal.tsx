@@ -123,7 +123,7 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#262124]/55"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2C2528]/55 dark:bg-[#0A0810]/70"
       onClick={onClose}
     >
       <div
@@ -131,17 +131,17 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
         aria-modal="true"
         aria-labelledby="edit-websites-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#FFFFFF] border border-[#E6DADC] shadow-2xl"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#FFFDFD] dark:bg-[#191524] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] shadow-2xl"
       >
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#EFE4E6]">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#EFE4E6] dark:border-[rgba(244,154,194,0.18)]">
           <div>
             <h2
               id="edit-websites-modal-title"
-              className="font-serif text-xl font-medium text-[#1E1B1D]"
+              className="font-serif text-xl font-medium text-[#2C2528] dark:text-[#F5EFF2]"
             >
               Edit Websites
             </h2>
-            <p className="text-xs text-[#8C7F82] mt-0.5">
+            <p className="text-xs text-[#8C7F82] dark:text-[#B5A9C4] mt-0.5">
               Update the name, animated GIF, or picture for any saved website.
             </p>
           </div>
@@ -149,7 +149,7 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close edit websites modal"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#8C7F82] hover:text-[#1E1B1D] hover:bg-[#F5F3F4] cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#8C7F82] dark:text-[#B5A9C4] hover:text-[#2C2528] dark:hover:text-[#F5EFF2] hover:bg-[#FFF0F5] dark:hover:bg-[#261F36] cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -157,7 +157,7 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
 
         {bookmarks.length === 0 ? (
           <div className="p-10 text-center">
-            <p className="text-sm text-[#6E6266]">
+            <p className="text-sm text-[#6E6266] dark:text-[#C5BAD3]">
               No websites saved yet. Add a website first to customize its name, picture, or GIF.
             </p>
             <button
@@ -166,7 +166,7 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                 onClose();
                 onAddNew();
               }}
-              className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-[#FFFFFF] bg-[#262124] hover:bg-[#362F33] rounded-full cursor-pointer"
+              className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-[#FFFDFD] bg-[#2C2528] hover:bg-[#3E3539] dark:bg-[#F49AC2] dark:hover:bg-[#F7B1D0] dark:text-[#12101A] rounded-full cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Add Website</span>
@@ -175,7 +175,7 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] min-h-[360px]">
             {/* Left site selector list */}
-            <div className="border-b md:border-b-0 md:border-r border-[#EFE4E6] p-3 space-y-1 bg-[#F5F3F4]/45">
+            <div className="border-b md:border-b-0 md:border-r border-[#EFE4E6] dark:border-[rgba(244,154,194,0.18)] p-3 space-y-1 bg-[#FFF0F5]/45 dark:bg-[#14101D]">
               {bookmarks.map((site) => {
                 const isSelected = selectedBookmark?.id === site.id;
                 const thumbSrc = site.customImage || getFaviconUrl(site.url);
@@ -186,11 +186,11 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                     onClick={() => setSelectedId(site.id)}
                     className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-colors duration-150 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#FFFFFF] border border-[#D8B4B8] shadow-xs text-[#1E1B1D]'
-                        : 'hover:bg-[#FFFFFF]/70 text-[#5C4E52] border border-transparent'
+                        ? 'bg-[#FFFDFD] dark:bg-[#261F36] border border-[#F49AC2] shadow-xs text-[#2C2528] dark:text-[#F5EFF2]'
+                        : 'hover:bg-[#FFFDFD]/70 dark:hover:bg-[#211B2E] text-[#5C4E52] dark:text-[#C5BAD3] border border-transparent'
                     }`}
                   >
-                    <span className="w-7 h-7 rounded-md bg-[#F5F3F4] border border-[#EFE4E6] overflow-hidden flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-md bg-[#FFF0F5] dark:bg-[#191524] border border-[#EFE4E6] dark:border-[rgba(244,154,194,0.2)] overflow-hidden flex items-center justify-center shrink-0">
                       <img
                         src={thumbSrc}
                         alt=""
@@ -207,7 +207,7 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                       <span className="block text-xs font-semibold truncate">
                         {site.name}
                       </span>
-                      <span className="block text-[11px] text-[#8C7F82] truncate">
+                      <span className="block text-[11px] text-[#8C7F82] dark:text-[#9D90B0] truncate">
                         {extractDomain(site.url)}
                       </span>
                     </span>
@@ -221,7 +221,7 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
               <form onSubmit={handleSubmit} className="p-6 space-y-4">
                 {/* Live Picture / GIF Preview */}
                 <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-xl bg-[#F5F3F4] border border-[#E6DADC] overflow-hidden flex items-center justify-center shrink-0">
+                  <div className="w-16 h-16 rounded-xl bg-[#FFF0F5]/75 dark:bg-[#261F36] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] overflow-hidden flex items-center justify-center shrink-0">
                     {customImage.trim() ? (
                       <img
                         src={customImage.trim()}
@@ -240,10 +240,10 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#1E1B1D]">
+                    <p className="text-xs font-semibold text-[#2C2528] dark:text-[#F5EFF2]">
                       Picture or GIF Preview
                     </p>
-                    <p className="text-xs text-[#8C7F82] mt-0.5">
+                    <p className="text-xs text-[#8C7F82] dark:text-[#B5A9C4] mt-0.5">
                       Supports animated .gif, .png, .jpg, .webp files or URLs.
                     </p>
                   </div>
@@ -253,7 +253,7 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                 <div>
                   <label
                     htmlFor="edit-site-name"
-                    className="block text-xs font-semibold text-[#1E1B1D] mb-1.5"
+                    className="block text-xs font-semibold text-[#2C2528] dark:text-[#F5EFF2] mb-1.5"
                   >
                     Website Name
                   </label>
@@ -265,7 +265,7 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                       setName(e.target.value);
                       setSavedNotice(false);
                     }}
-                    className="w-full px-3.5 py-2.5 text-sm text-[#1E1B1D] bg-[#FFFFFF] border border-[#E6DADC] focus:border-[#262124] rounded-xl focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm text-[#2C2528] dark:text-[#F5EFF2] bg-[#FFFDFD] dark:bg-[#12101A] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] focus:border-[#2C2528] dark:focus:border-[#F49AC2] rounded-xl focus:outline-none"
                   />
                 </div>
 
@@ -274,7 +274,7 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                   <div className="flex items-center justify-between mb-1.5">
                     <label
                       htmlFor="edit-site-media"
-                      className="block text-xs font-semibold text-[#1E1B1D]"
+                      className="block text-xs font-semibold text-[#2C2528] dark:text-[#F5EFF2]"
                     >
                       Website Picture or GIF
                     </label>
@@ -285,7 +285,7 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                           setCustomImage('');
                           setSavedNotice(false);
                         }}
-                        className="text-xs text-[#8C7F82] hover:text-[#1E1B1D] cursor-pointer"
+                        className="text-xs text-[#8C7F82] dark:text-[#B5A9C4] hover:text-[#2C2528] dark:hover:text-[#F5EFF2] cursor-pointer"
                       >
                         Reset to favicon
                       </button>
@@ -305,9 +305,9 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                           ? 'Uploaded picture / GIF active'
                           : 'Paste image or .gif URL'
                       }
-                      className="flex-1 px-3.5 py-2.5 text-sm text-[#1E1B1D] bg-[#FFFFFF] border border-[#E6DADC] focus:border-[#262124] rounded-xl focus:outline-none"
+                      className="flex-1 px-3.5 py-2.5 text-sm text-[#2C2528] dark:text-[#F5EFF2] bg-[#FFFDFD] dark:bg-[#12101A] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] focus:border-[#2C2528] dark:focus:border-[#F49AC2] rounded-xl focus:outline-none"
                     />
-                    <label className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium text-[#1E1B1D] bg-[#F5F3F4] hover:bg-[#EFE4E6] border border-[#E6DADC] rounded-xl cursor-pointer whitespace-nowrap shrink-0">
+                    <label className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium text-[#2C2528] dark:text-[#F5EFF2] bg-[#FFF0F5] dark:bg-[#261F36] hover:bg-[#F7DCE6] dark:hover:bg-[#312845] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] rounded-xl cursor-pointer whitespace-nowrap shrink-0">
                       <Upload className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Upload GIF / Pic</span>
                       <input
@@ -324,7 +324,7 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                 <div>
                   <label
                     htmlFor="edit-site-url"
-                    className="block text-xs font-semibold text-[#1E1B1D] mb-1.5"
+                    className="block text-xs font-semibold text-[#2C2528] dark:text-[#F5EFF2] mb-1.5"
                   >
                     Website URL
                   </label>
@@ -336,12 +336,12 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                       setUrl(e.target.value);
                       setSavedNotice(false);
                     }}
-                    className="w-full px-3.5 py-2 text-sm text-[#1E1B1D] bg-[#FFFFFF] border border-[#E6DADC] focus:border-[#262124] rounded-xl focus:outline-none"
+                    className="w-full px-3.5 py-2 text-sm text-[#2C2528] dark:text-[#F5EFF2] bg-[#FFFDFD] dark:bg-[#12101A] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] focus:border-[#2C2528] dark:focus:border-[#F49AC2] rounded-xl focus:outline-none"
                   />
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-xs text-[#9E2A3B]">
+                  <p role="alert" className="text-xs text-[#9E2A3B] dark:text-[#F49AC2]">
                     {error}
                   </p>
                 )}
@@ -349,17 +349,17 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                 {savedNotice && (
                   <p
                     role="status"
-                    className="text-xs px-3 py-2 rounded-xl bg-[#F7ECEE] border border-[#D8B4B8] text-[#1E1B1D]"
+                    className="text-xs px-3 py-2 rounded-xl bg-[#FFF0F5] dark:bg-[#261F36] border border-[#F49AC2]/50 text-[#2C2528] dark:text-[#F5EFF2]"
                   >
                     Saved changes to {name.trim()}.
                   </p>
                 )}
 
-                <div className="pt-3 flex items-center justify-between gap-2 border-t border-[#EFE4E6]">
+                <div className="pt-3 flex items-center justify-between gap-2 border-t border-[#EFE4E6] dark:border-[rgba(244,154,194,0.18)]">
                   <button
                     type="button"
                     onClick={() => onDeleteBookmark(selectedBookmark)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#9E2A3B] hover:bg-[#FDF2F3] rounded-full cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#9E2A3B] dark:text-[#F49AC2] hover:bg-[#FFF0F5] dark:hover:bg-[#2B233D] rounded-full cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Delete</span>
@@ -369,13 +369,13 @@ export const EditWebsitesModal: React.FC<EditWebsitesModalProps> = ({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="px-4 py-2 text-xs font-medium text-[#5C4E52] hover:text-[#1E1B1D] bg-[#FFFFFF] border border-[#E6DADC] rounded-full cursor-pointer"
+                      className="px-4 py-2 text-xs font-medium text-[#5C4E52] dark:text-[#D9CFE2] hover:text-[#2C2528] dark:hover:text-[#F5EFF2] bg-[#FFFDFD] dark:bg-[#231D32] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] rounded-full cursor-pointer"
                     >
                       Done
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 text-xs font-semibold text-[#FFFFFF] bg-[#262124] hover:bg-[#362F33] rounded-full cursor-pointer"
+                      className="px-5 py-2 text-xs font-semibold text-[#FFFDFD] bg-[#2C2528] hover:bg-[#3E3539] dark:bg-[#F49AC2] dark:hover:bg-[#F7B1D0] dark:text-[#12101A] rounded-full cursor-pointer"
                     >
                       Save Website
                     </button>

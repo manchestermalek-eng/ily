@@ -82,17 +82,19 @@ export const WorkspaceSection: React.FC<WorkspaceSectionProps> = ({
                   type="button"
                   aria-selected={isActive}
                   onClick={() => onSelectCategory(category)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#262124] ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C2528] dark:focus-visible:ring-[#F49AC2] ${
                     isActive
-                      ? 'bg-[#262124] text-[#FFFFFF]'
-                      : 'bg-[#FFFFFF]/88 backdrop-blur-sm text-[#5C4E52] border border-[#E6DADC] hover:border-[#D8B4B8] hover:text-[#1E1B1D]'
+                      ? 'bg-[#2C2528] text-[#FFFDFD] dark:bg-[#F49AC2] dark:text-[#12101A]'
+                      : 'bg-[#FFFDFD]/88 dark:bg-[rgba(30,25,42,0.65)] backdrop-blur-md text-[#5C4E52] dark:text-[#D9CFE2] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] hover:border-[#F49AC2] dark:hover:border-[rgba(244,154,194,0.5)] hover:text-[#2C2528] dark:hover:text-[#F5EFF2]'
                   }`}
                 >
                   <span>{category}</span>
                   {count > 0 && (
                     <span
                       className={`tabular-nums text-[11px] ${
-                        isActive ? 'text-[#D8B4B8]' : 'text-[#8C7F82]'
+                        isActive
+                          ? 'text-[#F49AC2] dark:text-[#2C2528]/80'
+                          : 'text-[#8C7F82] dark:text-[#B5A9C4]'
                       }`}
                     >
                       {count}
@@ -110,7 +112,7 @@ export const WorkspaceSection: React.FC<WorkspaceSectionProps> = ({
                 Search shortcuts
               </label>
               <Search
-                className="w-4 h-4 text-[#8C7F82] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#8C7F82] dark:text-[#B5A9C4] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -120,21 +122,21 @@ export const WorkspaceSection: React.FC<WorkspaceSectionProps> = ({
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search shortcuts..."
-                className="w-full pl-9 pr-10 py-2 text-sm bg-[#FFFFFF]/90 backdrop-blur-sm text-[#1E1B1D] placeholder:text-[#8C7F82] border border-[#E6DADC] focus:border-[#262124] rounded-full focus:outline-none transition-colors duration-200"
+                className="w-full pl-9 pr-10 py-2 text-sm bg-[#FFFDFD]/90 dark:bg-[rgba(30,25,42,0.65)] backdrop-blur-md text-[#2C2528] dark:text-[#F5EFF2] placeholder:text-[#8C7F82] dark:placeholder:text-[#9D90B0] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] focus:border-[#2C2528] dark:focus:border-[#F49AC2] rounded-full focus:outline-none transition-colors duration-200"
               />
               {searchQuery ? (
                 <button
                   type="button"
                   onClick={() => onSearchChange('')}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-[#8C7F82] hover:text-[#1E1B1D] hover:bg-[#F5F3F4] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-[#8C7F82] dark:text-[#B5A9C4] hover:text-[#2C2528] dark:hover:text-[#F5EFF2] hover:bg-[#FFF0F5] dark:hover:bg-[#2B233D] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               ) : (
                 <kbd
                   aria-hidden="true"
-                  className="hidden sm:inline-flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-medium text-[#8C7F82] bg-[#F5F3F4] border border-[#E6DADC] rounded"
+                  className="hidden sm:inline-flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-medium text-[#8C7F82] dark:text-[#B5A9C4] bg-[#FFF0F5] dark:bg-[#241E34] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] rounded"
                 >
                   /
                 </kbd>
@@ -146,7 +148,7 @@ export const WorkspaceSection: React.FC<WorkspaceSectionProps> = ({
               onClick={onAddWebsite}
               aria-label="Add website"
               title="Add website"
-              className="w-9 h-9 rounded-full inline-flex items-center justify-center text-[#FFFFFF] bg-[#262124] hover:bg-[#362F33] transition-colors duration-200 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#262124]"
+              className="w-9 h-9 rounded-full inline-flex items-center justify-center text-[#FFFDFD] bg-[#2C2528] hover:bg-[#3E3539] dark:bg-[#F49AC2] dark:hover:bg-[#F7B1D0] dark:text-[#12101A] transition-colors duration-200 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C2528] dark:focus-visible:ring-[#F49AC2]"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -154,9 +156,9 @@ export const WorkspaceSection: React.FC<WorkspaceSectionProps> = ({
             <button
               type="button"
               onClick={onEditWebsites}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#1E1B1D] bg-[#FFFFFF]/90 backdrop-blur-sm hover:bg-[#F5F3F4] border border-[#E6DADC] hover:border-[#D8B4B8] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#262124]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#2C2528] dark:text-[#F5EFF2] bg-[#FFFDFD]/90 dark:bg-[rgba(30,25,42,0.65)] backdrop-blur-md hover:bg-[#FFF0F5] dark:hover:bg-[#2B233D] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] hover:border-[#F49AC2] dark:hover:border-[rgba(244,154,194,0.5)] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C2528] dark:focus-visible:ring-[#F49AC2]"
             >
-              <Pencil className="w-3.5 h-3.5 text-[#8C7F82]" aria-hidden="true" />
+              <Pencil className="w-3.5 h-3.5 text-[#8C7F82] dark:text-[#F49AC2]" aria-hidden="true" />
               <span>Edit</span>
             </button>
           </div>
@@ -166,9 +168,9 @@ export const WorkspaceSection: React.FC<WorkspaceSectionProps> = ({
         {bookmarks.length === 0 ? (
           <div
             data-testid="empty-workspace-state"
-            className="mt-2 rounded-2xl border border-[#E6DADC] bg-[#FFFFFF]/88 backdrop-blur-md py-16 px-6 text-center"
+            className="theme-surface mt-2 rounded-2xl border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] bg-[#FFFDFD]/88 dark:bg-[rgba(30,25,42,0.65)] backdrop-blur-md py-16 px-6 text-center"
           >
-            <div className="mx-auto w-12 h-12 rounded-full bg-[#EFE4E6]/70 border border-[#E6DADC] flex items-center justify-center mb-5">
+            <div className="mx-auto w-12 h-12 rounded-full bg-[#FFF0F5] dark:bg-[#261F36] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] flex items-center justify-center mb-5">
               <svg
                 width="20"
                 height="20"
@@ -178,15 +180,20 @@ export const WorkspaceSection: React.FC<WorkspaceSectionProps> = ({
               >
                 <path
                   d="M12 3C14.2 6.2 15.8 9.2 15.2 12.2C14.8 14.5 13.5 16 12 17C10.5 16 9.2 14.5 8.8 12.2C8.2 9.2 9.8 6.2 12 3Z"
-                  fill="#D8B4B8"
+                  fill="#F49AC2"
                 />
-                <circle cx="12" cy="18.5" r="1.5" fill="#262124" />
+                <circle
+                  cx="12"
+                  cy="18.5"
+                  r="1.5"
+                  className="fill-[#2C2528] dark:fill-[#F5EFF2]"
+                />
               </svg>
             </div>
-            <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#1E1B1D]">
+            <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#2C2528] dark:text-[#F5EFF2]">
               Your space is ready
             </h3>
-            <p className="text-sm text-[#6E6266] mt-2 max-w-md mx-auto leading-relaxed">
+            <p className="text-sm text-[#6E6266] dark:text-[#C5BAD3] mt-2 max-w-md mx-auto leading-relaxed">
               No shortcuts added yet. Click &apos;+&apos; to curate your space.
             </p>
             <div className="mt-6 flex justify-center">
@@ -195,24 +202,24 @@ export const WorkspaceSection: React.FC<WorkspaceSectionProps> = ({
                 onClick={onAddWebsite}
                 aria-label="Add website"
                 title="Add website"
-                className="w-11 h-11 rounded-full inline-flex items-center justify-center bg-[#262124] hover:bg-[#362F33] text-[#FFFFFF] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#262124] focus-visible:ring-offset-2"
+                className="w-11 h-11 rounded-full inline-flex items-center justify-center bg-[#2C2528] hover:bg-[#3E3539] text-[#FFFDFD] dark:bg-[#F49AC2] dark:hover:bg-[#F7B1D0] dark:text-[#12101A] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C2528] dark:focus-visible:ring-[#F49AC2] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#12101A]"
               >
                 <Plus className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
           </div>
         ) : filteredBookmarks.length === 0 ? (
-          <div className="mt-2 rounded-2xl border border-[#E6DADC] bg-[#FFFFFF]/88 backdrop-blur-md py-14 px-6 text-center">
-            <h3 className="font-serif text-xl font-medium text-[#1E1B1D]">
+          <div className="theme-surface mt-2 rounded-2xl border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] bg-[#FFFDFD]/88 dark:bg-[rgba(30,25,42,0.65)] backdrop-blur-md py-14 px-6 text-center">
+            <h3 className="font-serif text-xl font-medium text-[#2C2528] dark:text-[#F5EFF2]">
               No matching shortcuts
             </h3>
-            <p className="text-sm text-[#6E6266] mt-1.5">
+            <p className="text-sm text-[#6E6266] dark:text-[#C5BAD3] mt-1.5">
               Try another search term or switch back to all categories.
             </p>
             <button
               type="button"
               onClick={onResetFilters}
-              className="mt-5 inline-flex items-center px-4 py-2 text-xs font-medium text-[#1E1B1D] bg-[#FFFFFF] hover:bg-[#F5F3F4] border border-[#E6DADC] rounded-full transition-colors duration-200 cursor-pointer"
+              className="mt-5 inline-flex items-center px-4 py-2 text-xs font-medium text-[#2C2528] dark:text-[#F5EFF2] bg-[#FFFDFD] dark:bg-[#231D32] hover:bg-[#FFF0F5] dark:hover:bg-[#2B233D] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] rounded-full transition-colors duration-200 cursor-pointer"
             >
               Clear filters
             </button>

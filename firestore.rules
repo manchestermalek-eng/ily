@@ -1,0 +1,237 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidBadgeItem(badge) {
+      return badge is map
+        && badge.keys().hasAll(['id', 'label', 'symbol', 'tone', 'enabled', 'isPreset'])
+        && badge.keys().hasOnly(['id', 'label', 'symbol', 'tone', 'enabled', 'isPreset'])
+        && badge.id is string
+        && badge.id.size() >= 1
+        && badge.id.size() <= 40
+        && badge.label is string
+        && badge.label.size() >= 1
+        && badge.label.size() <= 24
+        && badge.symbol is string
+        && badge.symbol.size() <= 8
+        && badge.tone is string
+        && badge.tone in ['gold', 'ice', 'blue', 'sakura', 'xmas', 'rose', 'lavender', 'sage']
+        && badge.enabled is bool
+        && badge.isPreset is bool;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+        'uid',
+        'displayName',
+        'handle',
+        'bio',
+        'avatarUrl',
+        'bannerUrl',
+        'statusText',
+        'statusEnabled',
+        'badges',
+        'theme',
+        'ambientVolume',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'displayName',
+        'handle',
+        'bio',
+        'avatarUrl',
+        'bannerUrl',
+        'statusText',
+        'statusEnabled',
+        'badges',
+        'theme',
+        'ambientVolume',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.uid is string
+      && data.uid == userId
+      && data.uid == request.auth.uid
+      && isValidId(data.uid)
+      && data.displayName is string
+      && data.displayName.size() >= 1
+      && data.displayName.size() <= 60
+      && data.handle is string
+      && data.handle.size() >= 1
+      && data.handle.size() <= 40
+      && data.bio is string
+      && data.bio.size() <= 140
+      && data.avatarUrl is string
+      && data.avatarUrl.size() <= 120000
+      && data.bannerUrl is string
+      && data.bannerUrl.size() <= 150000
+      && data.statusText is string
+      && data.statusText.size() <= 32
+      && data.statusEnabled is bool
+      && data.badges is list
+      && data.badges.size() <= 24
+      && (data.badges.size() == 0 || isValidBadgeItem(data.badges[0]))
+      && data.theme is string
+      && data.theme in ['day', 'night']
+      && data.ambientVolume is number
+      && data.ambientVolume >= 0
+      && data.ambientVolume <= 1
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidBookmark(data, userId) {
+      return data.keys().hasAll([
+        'ownerId',
+        'name',
+        'url',
+        'category',
+        'customIcon',
+        'customImage',
+        'clientCreatedAt',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'ownerId',
+        'name',
+        'url',
+        'category',
+        'customIcon',
+        'customImage',
+        'clientCreatedAt',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.ownerId is string
+      && data.ownerId == userId
+      && data.ownerId == request.auth.uid
+      && isValidId(data.ownerId)
+      && data.name is string
+      && data.name.size() >= 1
+      && data.name.size() <= 60
+      && data.url is string
+      && data.url.size() >= 1
+      && data.url.size() <= 2048
+      && data.category is string
+      && data.category.size() >= 1
+      && data.category.size() <= 32
+      && data.customIcon is string
+      && data.customIcon.size() <= 16
+      && data.customImage is string
+      && data.customImage.size() <= 120000
+      && data.clientCreatedAt is number
+      && data.clientCreatedAt >= 0
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'handle',
+            'bio',
+            'avatarUrl',
+            'bannerUrl',
+            'statusText',
+            'statusEnabled',
+            'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'handle',
+            'bio',
+            'avatarUrl',
+            'bannerUrl',
+            'statusText',
+            'statusEnabled',
+            'badges',
+            'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'badges',
+            'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'theme',
+            'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'ambientVolume',
+            'updatedAt'
+          ])
+        );
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /bookmarks/{bookmarkId} {
+        allow get: if isValidId(userId) && isValidId(bookmarkId) && isOwner(userId);
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(bookmarkId)
+          && isOwner(userId)
+          && isValidBookmark(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if isValidId(userId)
+          && isValidId(bookmarkId)
+          && isOwner(userId)
+          && isValidBookmark(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().clientCreatedAt == existing().clientCreatedAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name',
+            'url',
+            'category',
+            'customIcon',
+            'customImage',
+            'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(bookmarkId) && isOwner(userId);
+      }
+    }
+  }
+}
