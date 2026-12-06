@@ -1,16 +1,16 @@
-import { BookmarkItem, ProfileBadge, UserProfile } from '../types/launcher';
-import { createDefaultBadges, sanitizeBadgesList } from './badgeLogic';
+import type { BookmarkItem, ProfileBadge, UserProfile } from '../types/launcher.ts';
+import { createDefaultBadges, sanitizeBadgesList } from './badgeLogic.ts';
 import {
   normalizeUrl,
   sanitizeAvatarUrl,
   sanitizeMediaUrl,
-} from './launcherLogic';
+} from './launcherLogic.ts';
 import {
   clampVolume,
   DEFAULT_AMBIENT_VOLUME,
   parseThemeMode,
-  ThemeMode,
-} from './themeAndAudioState';
+  type ThemeMode,
+} from './themeAndAudioState.ts';
 
 // Mirrors firebase-blueprint.json schema limits verbatim
 export const SCHEMA_LIMITS = {

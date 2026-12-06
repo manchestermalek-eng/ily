@@ -1,11 +1,11 @@
 import {
-  BookmarkItem,
+  type BookmarkItem,
   DEFAULT_CATEGORIES,
   INITIAL_PROFILE,
-  LauncherState,
-  UserProfile,
-} from '../types/launcher';
-import { sanitizeBadgesList } from './badgeLogic';
+  type LauncherState,
+  type UserProfile,
+} from '../types/launcher.ts';
+import { sanitizeBadgesList } from './badgeLogic.ts';
 
 export interface BookmarkValidationResult {
   valid: boolean;

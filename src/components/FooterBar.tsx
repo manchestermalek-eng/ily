@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { LogOut, Moon, Pause, Play, Volume2 } from 'lucide-react';
+import { Moon, Pause, Play, Volume2 } from 'lucide-react';
 import { ThemeMode } from '../utils/themeAndAudioState';
 
 interface FooterBarProps {
@@ -9,9 +9,6 @@ interface FooterBarProps {
   audioVolume: number;
   onToggleAudio: () => void;
   onChangeVolume: (nextVolume: number) => void;
-  isAuthenticated?: boolean;
-  username?: string;
-  onLogout?: () => void;
 }
 
 const SakuraPetalIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -35,9 +32,6 @@ export const FooterBar: React.FC<FooterBarProps> = ({
   audioVolume,
   onToggleAudio,
   onChangeVolume,
-  isAuthenticated = false,
-  username,
-  onLogout,
 }) => {
   const [volumeOpen, setVolumeOpen] = useState(false);
 
@@ -171,20 +165,6 @@ export const FooterBar: React.FC<FooterBarProps> = ({
               </div>
             )}
           </div>
-
-          {/* 3. Subtle Log Out pill when signed in */}
-          {isAuthenticated && onLogout && (
-            <button
-              type="button"
-              onClick={onLogout}
-              aria-label={username ? `Log out ${username}` : 'Log out'}
-              title="Log out"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium bg-[#FFFDFD]/90 dark:bg-[rgba(30,25,42,0.75)] text-[#6E6266] dark:text-[#C5BAD3] hover:text-[#2C2528] dark:hover:text-[#F5EFF2] border border-[#E6DADC] dark:border-[rgba(244,154,194,0.25)] hover:border-[#F49AC2] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C2528] dark:focus-visible:ring-[#F49AC2]"
-            >
-              <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Log Out</span>
-            </button>
-          )}
         </div>
 
         <p className="text-[11px] text-[#8C7F82] dark:text-[#9D90B0]">

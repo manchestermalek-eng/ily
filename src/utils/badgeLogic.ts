@@ -1,4 +1,4 @@
-import { BadgeTone, ProfileBadge } from '../types/launcher';
+import type { BadgeTone, ProfileBadge } from '../types/launcher.ts';
 
 export const MAX_PROFILE_BADGES = 24;
 export const MAX_BADGE_LABEL_LENGTH = 24;

@@ -7,10 +7,11 @@ import {
   SCHEMA_LIMITS,
 } from './src/utils/firestoreData';
 
-test('firestore.rules enforces default-deny, email_verified, strict keys, badges bounds, and no blanket list', () => {
+test('firestore.rules enforces default-deny, verified/password auth, strict keys, badges bounds, and no blanket list', () => {
   const rules = fs.readFileSync(new URL('./firestore.rules', import.meta.url), 'utf8');
   assert.match(rules, /match \/\{document=\*\*\}\s*\{\s*allow read, write: if false;\s*\}/);
   assert.match(rules, /request\.auth\.token\.email_verified == true/);
+  assert.match(rules, /request\.auth\.token\.firebase\.sign_in_provider == 'password'/);
   assert.match(rules, /allow list:\s*if false;/);
   assert.match(rules, /resource\.data\.ownerId == request\.auth\.uid/);
   assert.match(rules, /exists\(\/databases\/\$\(database\)\/documents\/users\/\$\(userId\)\)/);
